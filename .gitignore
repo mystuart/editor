@@ -3,7 +3,7 @@
 node_modules/
 dist/
 # vendor/ 下的第三方库文件带 dist/ 路径，需放行（否则重新部署会缺文件）
-!vendor/*/*/dist/
+!vendor/*/dist/
 *.log
 .idea/
 .vscode/
