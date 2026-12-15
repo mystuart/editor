@@ -1,7 +1,15 @@
-from flask import Flask, send_from_directory, jsonify
+from flask import Flask, send_from_directory, jsonify, request
 import os
 
 app = Flask(__name__, static_folder='.', static_url_path='')
+
+@app.after_request
+def cache_vendor(response):
+    # vendor/ 下是带版本路径的第三方库，内容不变，允许浏览器与 Cloudflare
+    # 边缘长期缓存；默认的 no-cache 会让 CF 把每个库文件都当动态请求回源
+    if request.path.startswith('/vendor/'):
+        response.headers['Cache-Control'] = 'public, max-age=31536000, immutable'
+    return response
 
 @app.route('/')
 def index():
